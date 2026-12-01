@@ -2,7 +2,27 @@
 
 Code for the simulation study "The Chi-Square Test and Residuals in Contingency Tables: Effects of Table Size and Sample Size."
 
-Run with Python 3.13, NumPy 2.5, SciPy 1.18, pandas, and matplotlib. Seeds are fixed in the scripts. The last argument of the simulation scripts is the number of processes.
+## Requirements
+
+Python 3.13 with NumPy 2.5, SciPy 1.18, pandas, and matplotlib. Seeds are fixed in the scripts, so the results can be reproduced exactly.
+
+## Files
+
+| File | Content |
+|---|---|
+| `theory_checks.py` | Numerical checks, including the 4,000-table check of unperturbed cells |
+| `exp1_gate.py` | Experiment 1: chi-square test versus the cell test |
+| `exp2_map.py` | Experiment 2: which cells are flagged (also computes a few methods not reported in the paper) |
+| `theta_check.py` | Experiment 2 repeated with theta = 1.5 and 3 |
+| `calib_check.py` | Monte Carlo cutoff with 99 versus 999 simulated tables |
+| `illustration_mobility.py` | Occupational mobility example |
+| `analysis.py` | Summary tables and hypothesis tests H1-H6 |
+| `make_figures.py` | Figures 1 and 2 |
+| `PROTOCOL.md` | Protocol fixed before the main runs (its third part, on column-proportion tests, is not reported in the paper) |
+
+## Running
+
+The last argument of the simulation scripts is the number of processes.
 
 ```
 python3 theory_checks.py out/theory
@@ -14,10 +34,14 @@ python3 analysis.py out
 python3 make_figures.py out figures
 ```
 
-`theory_checks.py` includes the 4,000-table check in Section 2.2 (`result2_drift.csv`). `exp2_map.py` also computes a few methods that are not reported in the paper.
+For the mobility example, export the data from R with
 
-For the mobility table, export the data from R with `write.csv(as.data.frame(occupationalStatus), "occupationalStatus.csv")` and run `python3 illustration_mobility.py occupationalStatus.csv out/illustration`.
+```
+write.csv(as.data.frame(occupationalStatus), "occupationalStatus.csv")
+```
 
-`PROTOCOL.md` is the protocol fixed before the main runs. Its third part, on column-proportion tests, is not reported in the paper.
+and run `python3 illustration_mobility.py occupationalStatus.csv out/illustration`.
 
-License: MIT
+## License
+
+MIT
