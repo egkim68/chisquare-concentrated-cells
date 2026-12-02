@@ -18,7 +18,7 @@ Python 3.13 with NumPy 2.5, SciPy 1.18, pandas, and matplotlib. Seeds are fixed 
 | `illustration_mobility.py` | Occupational mobility example |
 | `analysis.py` | Summary tables and hypothesis tests H1-H6 |
 | `make_figures.py` | Figures 1 and 2 |
-| `PROTOCOL.md` | Protocol fixed before the main runs (its third part, on column-proportion tests, is not reported in the paper) |
+| `PROTOCOL.md` | Protocol fixed before the main runs (the parts on column-proportion tests, Result 4, Experiment 3, H7, and H8, are not reported in the paper) |
 
 ## Running
 
